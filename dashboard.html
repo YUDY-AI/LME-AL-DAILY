@@ -551,7 +551,7 @@
     <div class="header-meta">
       <div class="header-badge badge-ip"><span>智慧財產權</span>宇鏑有限公司</div>
       <div class="header-badge badge-author"><span>撰寫人</span>Peter</div>
-      <div class="header-badge badge-data"><span>資料截至</span>2026-12-02</div>
+      <div class="header-badge badge-data"><span>資料截至</span>2026-12-03</div>
       <div class="header-badge badge-legal"><span>法律顧問</span>略策股份有限公司</div>
     </div>
   </div>
@@ -692,6 +692,7 @@
 
 <script>
 const raw = [
+  { date:"2026-12-01", cash:2905.00, fwd:2818.00, stock:213025 },
   { date:"2026-11-30", cash:2929.00, fwd:2806.00, stock:215025 },
   { date:"2026-11-27", cash:2983.00, fwd:2835.50, stock:215625 },
   { date:"2026-11-26", cash:2980.00, fwd:2820.50, stock:216650 },
@@ -949,6 +950,7 @@ const billetPremiumData = [
 
 // ── 長江鋁錠（滬鋁）平均價 CNY/MT — 資料來源：長江有色金屬網 lvdingjia.com ──
 const cnAl = [
+  { date:"2026-12-02", avg:22910 },
   { date:"2026-12-01", avg:22930 },
   { date:"2026-11-30", avg:22900 },
   { date:"2026-11-27", avg:22950 },
@@ -1173,14 +1175,14 @@ const spread    = latest.fwd - latest.cash;
 const spreadLbl = spread >= 0 ? '正價差 (Contango)' : '負價差 (Backwardation)';
 const spreadCls = spread >= 0 ? 'up' : 'down';
 
-// Last month avg (August 2026) — lmCashAvg/lmFwdAvg
-const lastMonthKey  = '2026-10';
+// Last month avg (November 2026) — lmCashAvg/lmFwdAvg
+const lastMonthKey  = '2026-11';
 const lastMonthRows = raw.filter(r => r.date.startsWith(lastMonthKey));
 const lmCashAvg = lastMonthRows.reduce((s,r)=>s+r.cash,0) / lastMonthRows.length;
 const lmFwdAvg  = lastMonthRows.reduce((s,r)=>s+r.fwd, 0) / lastMonthRows.length;
 
-// Current month avg (September 2026, known dates only)
-const curMonthKey  = '2026-11';
+// Current month avg (December 2026, known dates only)
+const curMonthKey  = '2026-12';
 const curMonthRows = raw.filter(r => r.date.startsWith(curMonthKey));
 const cmCashAvg = curMonthRows.reduce((s,r)=>s+r.cash,0) / curMonthRows.length;
 const cmFwdAvg  = curMonthRows.reduce((s,r)=>s+r.fwd, 0) / curMonthRows.length;
@@ -1196,9 +1198,9 @@ function monthFwdHL(key) {
   };
 }
 const curHL  = monthFwdHL(curMonthKey);
-const mayHL  = monthFwdHL('2026-09');
-const aprHL  = monthFwdHL('2026-08');
-const marHL  = monthFwdHL('2026-07');
+const mayHL  = monthFwdHL('2026-11');
+const aprHL  = monthFwdHL('2026-10');
+const marHL  = monthFwdHL('2026-09');
 
 // ── 長江鋁錠（滬鋁）最新均價 & 滬倫比 ──
 const latestCn = cnAl[0], prevCn = cnAl[1];
@@ -1239,12 +1241,12 @@ const prevRatio   = prevMatchCn !== undefined ? prevMatchCn / prev.fwd   : null;
 const ratioChange = (ratio !== null && prevRatio !== null) ? ratio - prevRatio : null;
 
 // Stock monthly averages
-const prevPrevMonthKey     = '2026-09';
-const prevPrevPrevMonthKey = '2026-08';
-const febMonthKey          = '2026-07';
-const janMonthKey          = '2026-06';
+const prevPrevMonthKey     = '2026-10';
+const prevPrevPrevMonthKey = '2026-09';
+const febMonthKey          = '2026-08';
+const janMonthKey          = '2026-07';
 
-// 七月 ~ 四月均價（aprCashAvg=七月, marCashAvg=六月, febCashAvg=五月, janCashAvg=四月）
+// 十月 ~ 七月均價（aprCashAvg=十月, marCashAvg=九月, febCashAvg=八月, janCashAvg=七月）
 const apr2Rows   = raw.filter(r => r.date.startsWith(prevPrevMonthKey));
 const mar3Rows   = raw.filter(r => r.date.startsWith(prevPrevPrevMonthKey));
 const feb4Rows   = raw.filter(r => r.date.startsWith(febMonthKey));
@@ -1301,18 +1303,18 @@ renderKpi('kpiRow1', [
     change:`最低 $${fmtNum(curHL.low)} <span style="color:#94a3b8;font-size:10px">高低差 $${fmtNum(curHL.high - curHL.low)}</span>`,
     cls:'neutral', color:'blue',
     extra: [
-      { label:'十月 高／低', val:`$${fmtNum(mayHL.high)} / $${fmtNum(mayHL.low)} <span style="color:#94a3b8;font-size:10px">高低差 $${fmtNum(mayHL.high - mayHL.low)}</span>` },
-      { label:'九月 高／低', val:`$${fmtNum(aprHL.high)} / $${fmtNum(aprHL.low)} <span style="color:#94a3b8;font-size:10px">高低差 $${fmtNum(aprHL.high - aprHL.low)}</span>` },
-      { label:'八月 高／低', val:`$${fmtNum(marHL.high)} / $${fmtNum(marHL.low)} <span style="color:#94a3b8;font-size:10px">高低差 $${fmtNum(marHL.high - marHL.low)}</span>` },
+      { label:'十一月 高／低', val:`$${fmtNum(mayHL.high)} / $${fmtNum(mayHL.low)} <span style="color:#94a3b8;font-size:10px">高低差 $${fmtNum(mayHL.high - mayHL.low)}</span>` },
+      { label:'十月 高／低', val:`$${fmtNum(aprHL.high)} / $${fmtNum(aprHL.low)} <span style="color:#94a3b8;font-size:10px">高低差 $${fmtNum(aprHL.high - aprHL.low)}</span>` },
+      { label:'九月 高／低', val:`$${fmtNum(marHL.high)} / $${fmtNum(marHL.low)} <span style="color:#94a3b8;font-size:10px">高低差 $${fmtNum(marHL.high - marHL.low)}</span>` },
     ]
   },
   { label:'LME 庫存', value:`${(latest.stock/1000).toFixed(0)}k MT`,
     change:`較前日 ${latest.stock-prev.stock>=0?'+':''}${((latest.stock-prev.stock)/1000).toFixed(1)}k MT`,
     cls: latest.stock-prev.stock<0?'up':'down', color:'blue',
     extra: [
-      { label:'十月均值', val: (prevMonthStockAvg/1000).toFixed(1)+'k MT' },
-      { label:'九月均值', val: (prevPrevStockAvg/1000).toFixed(1)+'k MT' },
-      { label:'八月均值', val: (prevPrevPrevStockAvg/1000).toFixed(1)+'k MT' },
+      { label:'十一月均值', val: (prevMonthStockAvg/1000).toFixed(1)+'k MT' },
+      { label:'十月均值', val: (prevPrevStockAvg/1000).toFixed(1)+'k MT' },
+      { label:'九月均值', val: (prevPrevPrevStockAvg/1000).toFixed(1)+'k MT' },
     ]
   },
 ]);
@@ -1348,24 +1350,24 @@ const mayCashMoMCls = mayCashMoM >= 0 ? 'up' : 'down';
 const mayFwdMoMCls  = mayFwdMoM  >= 0 ? 'up' : 'down';
 
 renderKpi('kpiRow2', [
-  { label:'十月均價 · 現金結算', value:`$${fmtNum(lmCashAvg)}`,
-    change:`${mayCashMoM>=0?'▲':'▼'} ${fmtNum(Math.abs(mayCashMoM))} vs 九月`,
+  { label:'十一月均價 · 現金結算', value:`$${fmtNum(lmCashAvg)}`,
+    change:`${mayCashMoM>=0?'▲':'▼'} ${fmtNum(Math.abs(mayCashMoM))} vs 十月`,
     cls: mayCashMoMCls, color:'purple',
     extra: [
-      { label:'九月均值', val:`$${fmtNum(aprCashAvg)}${momTag(aprCashAvg, marCashAvg)}` },
-      { label:'八月均值', val:`$${fmtNum(marCashAvg)}${momTag(marCashAvg, febCashAvg)}` },
-      { label:'七月均值', val:`$${fmtNum(febCashAvg)}${momTag(febCashAvg, janCashAvg)}` },
-      { label:'六月均值', val:`$${fmtNum(janCashAvg)}` },
+      { label:'十月均值', val:`$${fmtNum(aprCashAvg)}${momTag(aprCashAvg, marCashAvg)}` },
+      { label:'九月均值', val:`$${fmtNum(marCashAvg)}${momTag(marCashAvg, febCashAvg)}` },
+      { label:'八月均值', val:`$${fmtNum(febCashAvg)}${momTag(febCashAvg, janCashAvg)}` },
+      { label:'七月均值', val:`$${fmtNum(janCashAvg)}` },
     ]
   },
-  { label:'十月均價 · 3M 期貨', value:`$${fmtNum(lmFwdAvg)}`,
-    change:`${mayFwdMoM>=0?'▲':'▼'} ${fmtNum(Math.abs(mayFwdMoM))} vs 九月`,
+  { label:'十一月均價 · 3M 期貨', value:`$${fmtNum(lmFwdAvg)}`,
+    change:`${mayFwdMoM>=0?'▲':'▼'} ${fmtNum(Math.abs(mayFwdMoM))} vs 十月`,
     cls: mayFwdMoMCls, color:'purple',
     extra: [
-      { label:'九月均值', val:`$${fmtNum(aprFwdAvg)}${momTag(aprFwdAvg, marFwdAvg)}` },
-      { label:'八月均值', val:`$${fmtNum(marFwdAvg)}${momTag(marFwdAvg, febFwdAvg)}` },
-      { label:'七月均值', val:`$${fmtNum(febFwdAvg)}${momTag(febFwdAvg, janFwdAvg)}` },
-      { label:'六月均值', val:`$${fmtNum(janFwdAvg)}` },
+      { label:'十月均值', val:`$${fmtNum(aprFwdAvg)}${momTag(aprFwdAvg, marFwdAvg)}` },
+      { label:'九月均值', val:`$${fmtNum(marFwdAvg)}${momTag(marFwdAvg, febFwdAvg)}` },
+      { label:'八月均值', val:`$${fmtNum(febFwdAvg)}${momTag(febFwdAvg, janFwdAvg)}` },
+      { label:'七月均值', val:`$${fmtNum(janFwdAvg)}` },
     ]
   },
 ]);
@@ -1855,7 +1857,7 @@ tableRows.forEach((row, i) => {
 });
 
 // ── 台指期夜盤（由排程任務更新） ──
-const txData = { price: 42120, change: 584, pct: 1.41, updated: "2026-12-02" };
+const txData = { price: 42279, change: 743, pct: 1.79, updated: "2026-12-03" };
 (function renderTX() {
   const now = new Date();
   const h = +now.toLocaleString('en-US', { timeZone: 'Asia/Taipei', hour: '2-digit', hour12: false });
