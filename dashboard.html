@@ -551,7 +551,7 @@
     <div class="header-meta">
       <div class="header-badge badge-ip"><span>智慧財產權</span>宇鏑有限公司</div>
       <div class="header-badge badge-author"><span>撰寫人</span>Peter</div>
-      <div class="header-badge badge-data"><span>資料截至</span>2026-12-12</div>
+      <div class="header-badge badge-data"><span>資料截至</span>2026-12-13</div>
       <div class="header-badge badge-legal"><span>法律顧問</span>略策股份有限公司</div>
     </div>
   </div>
@@ -692,6 +692,7 @@
 
 <script>
 const raw = [
+  { date:"2026-12-11", cash:2975.00, fwd:2757.00, stock:209425 },
   { date:"2026-12-10", cash:3080.00, fwd:2812.00, stock:210000 },
   { date:"2026-12-09", cash:2980.00, fwd:2811.00, stock:209700 },
   { date:"2026-12-08", cash:2949.00, fwd:2814.00, stock:210700 },
@@ -1871,7 +1872,7 @@ tableRows.forEach((row, i) => {
 });
 
 // ── 台指期夜盤（由排程任務更新） ──
-const txData = { price: 37458, change: 936, pct: 2.56, updated: "2026-12-12" };
+const txData = { price: 37301, change: 779, pct: 2.13, updated: "2026-12-13" };
 (function renderTX() {
   const now = new Date();
   const h = +now.toLocaleString('en-US', { timeZone: 'Asia/Taipei', hour: '2-digit', hour12: false });
