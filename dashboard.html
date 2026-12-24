@@ -551,7 +551,7 @@
     <div class="header-meta">
       <div class="header-badge badge-ip"><span>智慧財產權</span>宇鏑有限公司</div>
       <div class="header-badge badge-author"><span>撰寫人</span>Peter</div>
-      <div class="header-badge badge-data"><span>資料截至</span>2026-12-24</div>
+      <div class="header-badge badge-data"><span>資料截至</span>2026-12-25</div>
       <div class="header-badge badge-legal"><span>法律顧問</span>略策股份有限公司</div>
     </div>
   </div>
@@ -692,6 +692,7 @@
 
 <script>
 const raw = [
+  { date:"2026-12-23", cash:2770.00, fwd:2669.00, stock:223925 },
   { date:"2026-12-22", cash:2780.00, fwd:2695.50, stock:218325 },
   { date:"2026-12-21", cash:2895.00, fwd:2702.00, stock:218700 },
   { date:"2026-12-18", cash:2925.00, fwd:2713.00, stock:218350 },
@@ -965,6 +966,7 @@ const billetPremiumData = [
 
 // ── 長江鋁錠（滬鋁）平均價 CNY/MT — 資料來源：長江有色金屬網 lvdingjia.com ──
 const cnAl = [
+  { date:"2026-12-24", avg:19080 },
   { date:"2026-12-23", avg:19480 },
   { date:"2026-12-22", avg:19760 },
   { date:"2026-12-21", avg:19850 },
@@ -1887,7 +1889,7 @@ tableRows.forEach((row, i) => {
 });
 
 // ── 台指期夜盤（由排程任務更新） ──
-const txData = { price: 37926, change: 562, pct: 1.50, updated: "2026-12-24" };
+const txData = { price: 38288, change: 1, pct: 0.00, updated: "2026-12-25" };
 (function renderTX() {
   const now = new Date();
   const h = +now.toLocaleString('en-US', { timeZone: 'Asia/Taipei', hour: '2-digit', hour12: false });
