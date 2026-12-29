@@ -551,7 +551,7 @@
     <div class="header-meta">
       <div class="header-badge badge-ip"><span>智慧財產權</span>宇鏑有限公司</div>
       <div class="header-badge badge-author"><span>撰寫人</span>Peter</div>
-      <div class="header-badge badge-data"><span>資料截至</span>2026-12-29</div>
+      <div class="header-badge badge-data"><span>資料截至</span>2026-12-30</div>
       <div class="header-badge badge-legal"><span>法律顧問</span>略策股份有限公司</div>
     </div>
   </div>
@@ -967,6 +967,7 @@ const billetPremiumData = [
 
 // ── 長江鋁錠（滬鋁）平均價 CNY/MT — 資料來源：長江有色金屬網 lvdingjia.com ──
 const cnAl = [
+  { date:"2026-12-29", avg:18430 },
   { date:"2026-12-28", avg:18520 },
   { date:"2026-12-25", avg:18650 },
   { date:"2026-12-24", avg:19080 },
@@ -1892,7 +1893,7 @@ tableRows.forEach((row, i) => {
 });
 
 // ── 台指期夜盤（由排程任務更新） ──
-const txData = { price: 38372, change: 389, pct: 1.02, updated: "2026-12-29" };
+const txData = { price: 38734, change: -345, pct: -0.88, updated: "2026-12-30" };
 (function renderTX() {
   const now = new Date();
   const h = +now.toLocaleString('en-US', { timeZone: 'Asia/Taipei', hour: '2-digit', hour12: false });
